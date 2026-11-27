@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JagaAa — Butler-nya aa</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; background: #111; color: #eee; }
+  h1 { font-size: 1.4rem; } h1 span { color: #f5c518; }
+  #log { border: 1px solid #444; border-radius: 8px; padding: 12px; min-height: 260px; white-space: pre-wrap; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #555; background: #222; color: #eee; }
+  button { padding: 10px 14px; border-radius: 8px; border: 0; background: #f5c518; font-weight: 700; cursor: pointer; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chips button { background: #222; color: #eee; border: 1px solid #555; font-weight: 400; }
+  small { color: #999; }
+</style>
+</head>
+<body>
+<h1>🤖 <span>JagaAa</span> — Butler-nya aa</h1>
+<p><small>Satu agent, tiga kerjaan: pantau bounty make.fun · jagain testnet · bantu antrean judol. Testnet = bukan uang beneran.</small></p>
+<div id="log">Halo, aa. Aku JagaAa. Tanya apa aja — misal "ada bounty baru?", "status testnet?", atau kirim link buat dicek judol.</div>
+<div class="chips">
+  <button data-q="ada bounty baru?">Ada bounty baru?</button>
+  <button data-q="status testnet?">Status testnet?</button>
+  <button data-q="cek link judol">Cek link judol</button>
+</div>
+<div class="row">
+  <input id="msg" placeholder="Tulis di sini, aa…" autocomplete="off">
+  <button id="send">Kirim</button>
+</div>
+<script>
+  const log = document.getElementById('log');
+  const input = document.getElementById('msg');
+  async function ask(q) {
+    log.textContent += '\n\naa: ' + q + '\nJagaAa: …';
+    const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: q }) });
+    const d = await r.json();
+    log.textContent = log.textContent.replace(/\nJagaAa: …$/, '\nJagaAa: ' + (d.reply || d.error || '…'));
+    log.scrollTop = log.scrollHeight;
+  }
+  document.getElementById('send').onclick = () => { const q = input.value.trim(); if (q) { input.value = ''; ask(q); } };
+  input.onkeydown = (e) => { if (e.key === 'Enter') document.getElementById('send').click(); };
+  document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => ask(b.dataset.q));
+</script>
+</body>
+</html>
