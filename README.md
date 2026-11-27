@@ -25,9 +25,9 @@ Chat with it at the Sprite URL. Try: `ada bounty baru?` · `status testnet?` · 
 Browser ──► https://<sprite>-<org>.sprites.app  (Sprite URL, port 8080)
                 └─ server.mjs (Node 24, ZERO runtime deps)
                    ├─ src/chat.mjs     intent routing + JagaAa persona
-                   ├─ src/bounty.mjs   make.fun watcher (REAL logic)
-                   ├─ src/testnet.mjs  countdowns + checklist (read-only)
-                   ├─ src/judol.mjs    canonicalize + shape + score
+                   ├─ src/modules/bounty/bounty.mjs   make.fun watcher (REAL logic, terpisah)
+                   ├─ src/modules/testnet/testnet.mjs  countdowns + checklist (read-only, terpisah)
+                   ├─ src/modules/judol/judol.mjs    canonicalize + shape + score (terpisah)
                    ├─ src/gateway.mjs  Sprites gateway client
                    └─ src/store.mjs    JSON files on the Sprite disk
                         ▲
@@ -120,7 +120,8 @@ Sprite and attaching connectors needs aa's Fly.io login.
 
 ## What still needs aa (not done here)
 
-- [ ] Create the Sprite + public repo `fandy7/jagaaa` + push this code.
+- [x] Public repo `Fandy7/jagaaa` created + code pushed (28 Nov 2026).
+- [ ] Create the Sprite.
 - [ ] Enable the OpenRouter managed connector and grant it to the Sprite.
 - [ ] (Optional) Custom API connector for make.fun; (optional) Box OAuth.
 - [ ] Set `DARKHORSE_LAST_EPOCH_START` / `POLYESTER_NEXT_CHECKPOINT`
